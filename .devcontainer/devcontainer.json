@@ -1,0 +1,25 @@
+{
+  "name": "HR-tool (Django + Postgres + Redis)",
+  "dockerComposeFile": ["../docker-compose.yml", "docker-compose.devcontainer.yml"],
+  "service": "web",
+  "workspaceFolder": "/app",
+  "runServices": ["db", "redis", "web"],
+  "shutdownAction": "stopCompose",
+  "forwardPorts": [8000, 5432],
+  "postCreateCommand": "pip install -e '.[dev]' && python manage.py migrate",
+  "customizations": {
+    "vscode": {
+      "settings": { "python.defaultInterpreterPath": "/usr/local/bin/python" },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.debugpy",
+        "charliermarsh.ruff",
+        "ms-python.mypy-type-checker",
+        "batisteo.vscode-django",
+        "mtxr.sqltools",
+        "mtxr.sqltools-driver-pg"
+      ]
+    }
+  }
+}

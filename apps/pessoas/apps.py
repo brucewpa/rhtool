@@ -1,0 +1,6 @@
+from django.apps import AppConfig
+
+
+class PessoasConfig(AppConfig):
+    name = "apps.pessoas"
+    verbose_name = "Pessoas (empregados)"

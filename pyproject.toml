@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hrtool"
+version = "0.1.0"
+description = "SaaS de registro trabalhista (MEI, empregador doméstico, pequenos negócios)"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=5.2,<5.3",          # LTS (suporte até abr/2028)
+    "django-ninja>=1.4,<2",
+    "django-environ>=0.11",
+    "psycopg[binary]>=3.2",
+    "celery[redis]>=5.4",
+    "pydantic>=2.7",
+    "gunicorn>=23",
+    "lxml>=5",                   # XML do eSocial
+    "signxml>=4",                # assinatura XMLDSig do eSocial
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-django>=4.9",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "django-stubs[compatible-mypy]>=5",
+]
+
+[tool.setuptools.packages.find]
+include = ["apps*", "shared*", "config*"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+testpaths = ["apps", "shared"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["**/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ", "SIM"]
+ignore = ["UP046", "UP047"]  # mantém Generic[T], mais familiar
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "shared", "config"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["mypy_django_plugin.main"]
+ignore_missing_imports = true
+exclude = ["migrations/", "\\.venv/"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings.dev"
